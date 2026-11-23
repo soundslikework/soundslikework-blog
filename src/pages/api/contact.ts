@@ -54,7 +54,7 @@ export const POST: APIRoute = async ({ request }) => {
   if (env.TURNSTILE_SECRET_KEY) {
     const skipOnError = env.TURNSTILE_SKIP_ON_ERROR === 'true';
     try {
-      const res = await fetch('https://challenges.cloudflare.com/turnstile/v1/siteverify', {
+      const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ secret: env.TURNSTILE_SECRET_KEY, response: cfTurnstileResponse }),
